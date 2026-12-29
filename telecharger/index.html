@@ -3,76 +3,241 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Télécharger Gnouk · Installation pas à pas</title>
-<meta name="description" content="Télécharge Gnouk pour Android et installe-le en quelques étapes.">
+<title>Télécharger Gnouk pour Android · Installation pas à pas</title>
+<meta name="description" content="Télécharge Gnouk pour Android et installe-le en cinq étapes, avec les astuces Samsung et Xiaomi.">
+<meta name="theme-color" content="#1D4E9E">
+<meta property="og:title" content="Télécharger Gnouk pour Android · Installation pas à pas">
+<meta property="og:description" content="Télécharge Gnouk pour Android et installe-le en cinq étapes, avec les astuces Samsung et Xiaomi.">
+<meta property="og:image" content="https://gnouk.fr/knight.png">
 <link rel="icon" href="/favicon.png">
+<link rel="preload" href="/assets/fonts/BricolageGrotesque_800ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-:root{--blue:#1D4E9E;--yellow:#F2B705;--ink:#1d1a17;--muted:#5b544c;--bg:#FBF7EF;--card:#fff;--line:#e6dccb;--link:#0069A3}
-@media (prefers-color-scheme:dark){:root{--ink:#f3eee6;--muted:#c4bbae;--bg:#17140f;--card:#221e18;--line:#3a332a;--link:#7CC4F0}}
+@font-face{font-family:Brico;src:url(/assets/fonts/BricolageGrotesque_800ExtraBold.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/Inter_400Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/Inter_600SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Mono;src:url(/assets/fonts/SpaceMono_700Bold.ttf);font-weight:700;font-display:swap}
+:root{
+  --blue:#1D4E9E;--blue-deep:#123672;--yellow:#F2B705;--beer:#C0400C;--wine:#A50074;--green:#1E7A45;
+  --cream:#FBF3E4;--paper:#FFFDF8;--ink:#1d1a17;--muted:#5d554b;--line:#e3d6bf;--slate:#22261f;--chalk:#f4efe3;
+  --r:18px;
+}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:var(--link)}
-header{background:var(--blue);color:#fff}
-.bar{max-width:960px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:24px}
-.brand img{width:44px;height:44px}
-nav{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto}
-nav a{color:#fff;text-decoration:none;font-size:15px;opacity:.9}
-nav a[aria-current]{text-decoration:underline;opacity:1}
-main{max-width:860px;margin:auto;padding:28px 20px 48px}
-h1{font-size:34px;line-height:1.15;margin:.2em 0 .4em}
-h2{font-size:22px;margin:1.6em 0 .4em}
-.hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-.hero img{width:180px;height:180px}
-.hero div{flex:1;min-width:260px}
-.lead{font-size:20px;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#1d1a17;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:12px;margin:8px 8px 8px 0}
-.btn.secondary{background:transparent;color:var(--link);border:2px solid var(--link)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.card h3{margin:.1em 0 .3em;font-size:18px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-ol.steps{padding-left:1.3em}ol.steps li{margin:.5em 0}
-.note{background:var(--card);border-left:5px solid var(--yellow);padding:12px 16px;border-radius:8px;margin:16px 0}
-.health{font-weight:600}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer .bar{justify-content:space-between}
-footer a{color:var(--muted)}
-.updated{color:var(--muted);font-size:14px}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Brico,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0}
+.mono{font-family:Mono,ui-monospace,monospace;font-weight:700;letter-spacing:.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+
+/* Header */
+.top{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.logo img{width:42px;height:42px}
+.logo span{font:800 26px/1 Brico,sans-serif;letter-spacing:-.03em}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;font:700 14px Mono,monospace;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;background:var(--yellow)}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:48px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:8px;min-width:220px;box-shadow:5px 5px 0 var(--ink)}
+.menu nav a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600}
+.menu nav a[aria-current]{background:var(--yellow)}
+.desk{display:none;gap:4px}
+.desk a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.desk a[aria-current]{background:var(--yellow);border:2px solid var(--ink);padding:6px 10px}
+@media (min-width:860px){.menu{display:none}.desk{display:flex}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:14px;
+  font:700 16px Mono,monospace;text-transform:uppercase;text-decoration:none;color:var(--ink);background:var(--yellow);
+  border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:var(--paper)}
+.btn svg{width:20px;height:20px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--blue);color:#fff;border-bottom:2px solid var(--ink)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.13;background-image:radial-gradient(#fff 1.4px,transparent 1.6px);background-size:18px 18px}
+.hero .wrap{position:relative;display:grid;gap:32px;padding-top:40px;padding-bottom:56px}
+.kicker{display:inline-block;font:700 13px Mono,monospace;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:var(--yellow);padding:6px 10px;border-radius:6px}
+.hero h1{font-size:clamp(44px,11vw,88px);margin:16px 0 18px}
+.hero h1 em{font-style:normal;color:var(--ink);background:var(--yellow);padding:0 .12em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p.lead{font-size:clamp(18px,4.6vw,21px);max-width:34ch;opacity:.95;margin:0 0 26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ctas .btn.ghost{color:var(--ink)}
+.stage{position:relative;justify-self:center;width:min(250px,62vw);margin:8px 0 0}
+.phone{position:relative;border:10px solid var(--ink);border-radius:38px;overflow:hidden;background:var(--ink);box-shadow:10px 10px 0 rgba(0,0,0,.25);transform:rotate(3deg)}
+.phone img{width:100%;height:auto}
+.knight{position:absolute;width:44%;left:-22%;bottom:-6%;transform:rotate(-8deg);filter:drop-shadow(4px 4px 0 rgba(0,0,0,.25))}
+.sticker{position:absolute;font:700 12px Mono,monospace;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:7px 12px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.sticker .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.s1{top:6%;right:-20%;transform:rotate(8deg);background:var(--yellow)}
+.s2{top:44%;right:-24%;transform:rotate(-5deg)}
+.s3{bottom:18%;left:-20%;transform:rotate(4deg)}
+@media (min-width:860px){
+  .hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center;padding-top:72px;padding-bottom:88px}
+  .stage{margin-top:0;width:310px}
+  .sticker{font-size:14px}
+}
+
+/* Ticker */
+.ticker{background:var(--yellow);border-bottom:2px solid var(--ink);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:12px 0;font:700 15px Mono,monospace;text-transform:uppercase;letter-spacing:.06em;animation:scroll 28s linear infinite}
+.ticker span{margin:0 18px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
+
+section{padding:64px 0}
+.title{font-size:clamp(34px,8vw,56px);margin-bottom:10px}
+.sub{color:var(--muted);font-size:18px;max-width:52ch;margin:0 0 30px}
+
+/* Chalkboard menu */
+.board{background:var(--slate);color:var(--chalk);border:10px solid #6b4a2b;border-radius:16px;padding:28px 22px;box-shadow:inset 0 0 60px rgba(0,0,0,.45),8px 8px 0 var(--ink)}
+.board h2{font-size:clamp(30px,7vw,44px);color:var(--chalk);text-align:center}
+.board .under{text-align:center;font:700 13px Mono,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);margin:6px 0 22px}
+.item{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px dashed rgba(244,239,227,.22)}
+.item:last-child{border-bottom:0}
+.item b{font:800 clamp(19px,4.8vw,23px)/1.2 Brico,sans-serif}
+.item .lead-dots{flex:1;border-bottom:2px dotted rgba(244,239,227,.45);transform:translateY(-5px);min-width:16px}
+.item .price{font:700 14px Mono,monospace;color:var(--yellow);text-transform:uppercase}
+.item p{margin:2px 0 0;color:#cfc8b8;font-size:15px}
+.item .txt{flex:0 1 auto;max-width:70%}
+
+/* Coasters */
+.coasters{display:grid;gap:26px;grid-template-columns:1fr}
+@media (min-width:720px){.coasters{grid-template-columns:repeat(3,1fr)}}
+.coaster{aspect-ratio:1;max-width:270px;margin:0 auto;width:100%;border-radius:50%;background:var(--paper);border:3px solid var(--ink);
+  box-shadow:0 0 0 8px var(--paper),0 0 0 11px var(--ink),7px 9px 0 11px rgba(0,0,0,.15);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px}
+.coaster:nth-child(2){transform:rotate(-4deg);background:#fff3cf}
+.coaster:nth-child(2){box-shadow:0 0 0 8px #fff3cf,0 0 0 11px var(--ink),7px 9px 0 11px rgba(0,0,0,.15)}
+.coaster:nth-child(3){transform:rotate(3deg)}
+.coaster .n{font:700 15px Mono,monospace;color:var(--beer);margin-bottom:6px}
+.coaster h3{font-size:24px;margin-bottom:6px}
+.coaster p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+
+/* Split feature */
+.split{display:grid;gap:34px;align-items:center}
+@media (min-width:860px){.split{grid-template-columns:.8fr 1.2fr}}
+.split .phone{max-width:280px;margin:0 auto;transform:rotate(-3deg)}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{position:relative;padding-left:38px;margin:14px 0;font-size:17px}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:24px;height:24px;border-radius:50%;background:var(--green);border:2px solid var(--ink);
+  -webkit-mask:none}
+.checks li::after{content:"";position:absolute;left:9px;top:8px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+
+/* Receipt */
+.receipt{position:relative;max-width:440px;margin:0 auto;background:var(--paper);color:var(--ink);padding:30px 26px 34px;font-family:Mono,monospace;
+  filter:drop-shadow(6px 7px 0 rgba(0,0,0,.18))}
+.receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;height:14px;background:
+  linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 0/14px 14px repeat-x,linear-gradient(45deg,transparent 7px,var(--paper) 0) 0 0/14px 14px repeat-x}
+.receipt::before{top:-13px;transform:rotate(180deg)}
+.receipt::after{bottom:-13px}
+.receipt h2{font:800 30px Brico,sans-serif;text-align:center;margin-bottom:2px}
+.receipt .c{text-align:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.receipt .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:5px 0}
+.receipt hr{border:0;border-top:2px dashed var(--ink);margin:14px 0}
+.receipt .total{font-size:19px}
+.receipt .btn{width:100%;margin-top:18px}
+.receipt .thanks{text-align:center;margin-top:16px;font-size:13px;color:var(--muted)}
+
+/* Steps & notes */
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 22px 62px;min-height:48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:46px;height:46px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);
+  font:700 19px/42px Mono,monospace;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:22px;top:48px;bottom:4px;border-left:2px dashed var(--ink)}
+.postit{background:#fff07a;border:2px solid var(--ink);padding:18px 20px;border-radius:4px;transform:rotate(-1.2deg);box-shadow:5px 5px 0 var(--ink);margin:26px 0;font-size:16px}
+.postit b{font-family:Mono,monospace}
+.page{padding-top:44px;padding-bottom:72px}
+.page h1{font-size:clamp(40px,10vw,68px);margin:10px 0 18px}
+.page h2{font-size:clamp(26px,6vw,34px);margin:44px 0 14px}
+.two{display:grid;gap:40px}
+@media (min-width:900px){.two{grid-template-columns:1fr 440px;align-items:start}.two .receipt{position:sticky;top:96px}}
+
+/* Legal */
+.legal{display:grid;gap:28px}
+@media (min-width:900px){.legal{grid-template-columns:250px 1fr}}
+.toc{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:16px 18px;align-self:start}
+@media (min-width:900px){.toc{position:sticky;top:96px}}
+.toc b{font:700 13px Mono,monospace;text-transform:uppercase;letter-spacing:.08em}
+.toc ol{margin:8px 0 0;padding-left:20px;font-size:15px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
+.doc{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:clamp(20px,5vw,40px);box-shadow:6px 6px 0 var(--ink)}
+.doc h2{font-size:22px;margin:30px 0 8px;scroll-margin-top:90px}
+.doc h2:first-of-type{margin-top:6px}
+.doc p,.doc li{color:#2f2a24}
+.updated{font:700 13px Mono,monospace;color:var(--muted);text-transform:uppercase}
+
+/* Footer */
+footer{background:var(--ink);color:#e9e2d4;padding:40px 0 30px;margin-top:0}
+footer .health{font:800 clamp(20px,5vw,28px)/1.15 Brico,sans-serif;color:var(--yellow);max-width:24ch;margin:0 0 18px}
+footer .cols{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px}
+footer a{color:#e9e2d4}
+footer small{display:block;margin-top:20px;color:#a99f8f}
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="/"><img src="/knight.png" alt="">Gnouk</a><nav aria-label="Menu"><a href="/">Accueil</a><a href="/telecharger/" aria-current="page">Télécharger</a><a href="/mentions-legales/">Mentions légales</a><a href="/cgu/">CGU</a><a href="/confidentialite/">Confidentialité</a></nav></div></header>
-<main>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" aria-label="Gnouk, accueil"><img src="/knight.png" alt=""><span>Gnouk</span></a>
+  <nav class="desk" aria-label="Menu principal"><a href="/">Accueil</a><a href="/telecharger/" aria-current="page">Télécharger</a><a href="/mentions-legales/">Mentions légales</a><a href="/cgu/">CGU</a><a href="/confidentialite/">Confidentialité</a></nav>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Menu principal (mobile)"><a href="/">Accueil</a><a href="/telecharger/" aria-current="page">Télécharger</a><a href="/mentions-legales/">Mentions légales</a><a href="/cgu/">CGU</a><a href="/confidentialite/">Confidentialité</a></nav></details>
+</div></header>
+<main id="contenu">
 
-<h1>Télécharger Gnouk</h1>
-<p class="lead">En attendant le Play Store, l’application s’installe directement depuis ce site (fichier APK pour Android).</p>
-<a class="btn" href="https://github.com/wrench-360/gnouk-site/releases/latest/download/gnouk.apk">⬇ Télécharger Gnouk pour Android</a>
-
-<h2>Installer sur Android</h2>
-<ol class="steps">
-  <li>Touche le bouton <strong>Télécharger</strong> ci-dessus depuis ton téléphone Android (le fichier fait environ 150 Mo, en Wi-Fi c’est mieux).</li>
-  <li>Une fois le téléchargement terminé, ouvre la notification ou le dossier <strong>Téléchargements</strong> et touche <strong>gnouk.apk</strong>.</li>
-  <li>Android demande d’autoriser l’installation : touche <strong>Paramètres</strong>, active <strong>Autoriser cette source</strong> (pour Chrome ou ton navigateur), puis reviens en arrière.</li>
-  <li>Touche <strong>Installer</strong>. Si Play Protect affiche un avertissement (« application inconnue »), touche <strong>Plus de détails</strong> puis <strong>Installer quand même</strong> : c’est normal pour une appli qui n’est pas encore sur le Play Store.</li>
-  <li>Ouvre <strong>Gnouk</strong>, confirme que tu as 18 ans ou plus, crée ton compte… et santé !</li>
-</ol>
-<div class="note"><strong>Samsung :</strong> le réglage s’appelle « Installer applis inconnues » (Paramètres › Applications › Accès spécial). <strong>Xiaomi :</strong> si l’installation est bloquée, désactive temporairement « Analyse de sécurité » dans le gestionnaire d’installation.</div>
-
-<h2>Mettre à jour</h2>
-<p>Quand une nouvelle version sort, Gnouk t’affiche un bandeau « Nouvelle version disponible ». Télécharge le fichier ici de la même façon et touche <strong>Installer</strong> : la nouvelle version remplace l’ancienne, ton compte et tes données sont conservés. Ne désinstalle pas l’ancienne version avant.</p>
-
-<h2 id="iphone">Sur iPhone</h2>
-<p>Gnouk n’est pas encore sur l’App Store. En attendant, l’application peut être installée sur un iPhone depuis l’ordinateur de l’équipe Gnouk (installation de test, à renouveler toutes les semaines). Écris-nous à <a href="mailto:contact@gnouk.fr">contact@gnouk.fr</a> si tu veux tester.</p>
-
-<h2>Un problème ?</h2>
-<p>Écris à <a href="mailto:contact@gnouk.fr">contact@gnouk.fr</a> en précisant le modèle de ton téléphone.</p>
+<div class="wrap page">
+  <span class="kicker">Android · version 0.3.5</span>
+  <h1>Installer Gnouk</h1>
+  <div class="two">
+    <div>
+      <p class="sub">En attendant le Play Store, l’appli s’installe à la main. C’est rapide, promis.</p>
+      <ol class="steps">
+        <li><b>Télécharge</b> le fichier depuis ton téléphone Android avec le bouton du ticket (de préférence en Wi-Fi).</li>
+        <li>Ouvre la notification de téléchargement, ou le dossier <b>Téléchargements</b>, et touche <b>gnouk.apk</b>.</li>
+        <li>Android demande une autorisation : touche <b>Paramètres</b>, active <b>Autoriser cette source</b> pour ton navigateur, puis reviens en arrière.</li>
+        <li>Touche <b>Installer</b>. Si Play Protect râle (« appli inconnue »), touche <b>Plus de détails</b> puis <b>Installer quand même</b> : normal pour une appli pas encore sur le Play Store.</li>
+        <li>Ouvre <b>Gnouk</b>, confirme que tu as 18 ans ou plus, crée ton compte. Santé !</li>
+      </ol>
+      <div class="postit"><b>Samsung :</b> le réglage s’appelle « Installer applis inconnues » (Paramètres › Applications › Accès spécial).<br><b>Xiaomi :</b> si c’est bloqué, coupe un instant « Analyse de sécurité » dans le programme d’installation.</div>
+      <h2>Mettre à jour</h2>
+      <p>Quand une nouvelle version sort, Gnouk t’affiche un bandeau jaune « nouvelle version disponible ». Télécharge le fichier ici et touche <b>Installer</b> : la nouvelle version remplace l’ancienne, ton compte et tes données sont gardés. Surtout, ne désinstalle pas l’ancienne avant.</p>
+      <h2 id="iphone">Et sur iPhone ?</h2>
+      <p>Gnouk n’est pas encore sur l’App Store. En attendant, l’équipe peut l’installer en test sur un iPhone depuis son ordinateur (à renouveler chaque semaine, une limite d’Apple). Écris-nous à <a href="mailto:contact@gnouk.fr">contact@gnouk.fr</a> si tu veux tester.</p>
+      <h2>Un souci ?</h2>
+      <p>Écris à <a href="mailto:contact@gnouk.fr">contact@gnouk.fr</a> avec le modèle de ton téléphone : on te répond vite.</p>
+    </div>
+    
+<div class="receipt" role="group" aria-label="Téléchargement">
+  <h2>Gnouk</h2>
+  <div class="c">Ticket n° 0.3.5 · Dijon</div>
+  <hr>
+  <div class="row"><span>1 × Appli Android</span><span>0,00 €</span></div>
+  <div class="row"><span>Version</span><span>0.3.5</span></div>
+  <div class="row"><span>Taille</span><span>~180 Mo</span></div>
+  <div class="row"><span>Pub pour l’alcool</span><span>0</span></div>
+  <hr>
+  <div class="row total"><span>TOTAL</span><span>GRATUIT</span></div>
+  <a class="btn" href="https://github.com/wrench-360/gnouk-site/releases/latest/download/gnouk.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg> Télécharger</a>
+  <div class="thanks">Merci de ta visite · 18+ · À consommer avec modération</div>
+</div>
+  </div>
+</div>
 
 </main>
-<footer><div class="bar">
-<span>© 2026 Gnouk · <a href="mailto:contact@gnouk.fr">contact@gnouk.fr</a> · Réservé aux personnes majeures (18 ans et plus)</span>
-<span class="health">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</span>
-<span><a href="/mentions-legales/">Mentions légales</a> · <a href="/cgu/">CGU</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/suppression-compte/">Supprimer mon compte</a></span>
+<footer><div class="wrap">
+  <p class="health">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
+  <div class="cols">
+    <a href="/telecharger/">Télécharger</a>
+    <a href="/mentions-legales/">Mentions légales</a>
+    <a href="/cgu/">CGU</a>
+    <a href="/confidentialite/">Confidentialité</a>
+    <a href="/suppression-compte/">Supprimer mon compte</a>
+    <a href="mailto:contact@gnouk.fr">contact@gnouk.fr</a>
+  </div>
+  <small>Gnouk est réservé aux personnes majeures (18 ans et plus). Si tu as bu, ne prends pas le volant. © 2026 Gnouk · Dijon</small>
 </div></footer>
 </body>
 </html>
