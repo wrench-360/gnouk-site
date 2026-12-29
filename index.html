@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gnouk · Le guide des bars, noté par tes potes</title>
-<meta name="description" content="Gnouk : la carte des bars à bière et à vin de Dijon Métropole, les avis de tes potes, les sorties et les tournées. Appli gratuite, Android.">
+<meta name="description" content="Gnouk : la carte des bars à bière et à vin, les avis de tes potes, les sorties et les tournées. Déjà à Dijon, bientôt ailleurs. Appli gratuite, Android.">
 <meta name="theme-color" content="#1D4E9E">
 <meta property="og:title" content="Gnouk · Le guide des bars, noté par tes potes">
-<meta property="og:description" content="Gnouk : la carte des bars à bière et à vin de Dijon Métropole, les avis de tes potes, les sorties et les tournées. Appli gratuite, Android.">
+<meta property="og:description" content="Gnouk : la carte des bars à bière et à vin, les avis de tes potes, les sorties et les tournées. Déjà à Dijon, bientôt ailleurs. Appli gratuite, Android.">
 <meta property="og:image" content="https://gnouk.fr/knight.png">
 <link rel="icon" href="/favicon.png">
 <link rel="preload" href="/assets/fonts/BricolageGrotesque_800ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
@@ -105,6 +105,23 @@ section{padding:64px 0}
 .item p{margin:2px 0 0;color:#cfc8b8;font-size:15px}
 .item .txt{flex:0 1 auto;max-width:70%}
 
+/* Cities */
+.cities{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+@media (min-width:720px){.cities{grid-template-columns:repeat(3,1fr)}}
+.city{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:4px 4px 0 var(--ink)}
+.city .band{height:14px;background:var(--c)}
+.city .in{padding:14px 14px 16px}
+.city h3{font-size:22px;line-height:1.05;margin-bottom:10px}
+.city .st{display:inline-block;font:700 12px Mono,monospace;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:999px;border:2px solid var(--ink)}
+.city.open{grid-column:span 2;background:var(--c);color:#fff}
+.city.open .band{display:none}
+.city.open h3{font-size:30px;color:#fff}
+.city.open .st{background:var(--yellow);color:var(--ink)}
+.city.open p{margin:10px 0 0;font-size:15px;opacity:.95}
+.city.soon .st{background:var(--cream);color:var(--muted);border-style:dashed}
+.city.soon h3{color:var(--muted)}
+.wish{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+
 /* Coasters */
 .coasters{display:grid;gap:26px;grid-template-columns:1fr}
 @media (min-width:720px){.coasters{grid-template-columns:repeat(3,1fr)}}
@@ -190,12 +207,12 @@ footer small{display:block;margin-top:20px;color:#a99f8f}
 
 <section class="hero"><div class="wrap">
   <div>
-    <span class="kicker">Dijon Métropole · Appli gratuite</span>
+    <span class="kicker">Appli gratuite · Dijon · d’autres villes arrivent</span>
     <h1>Le guide des bars, noté par <em>tes potes</em>.</h1>
     <p class="lead">Où boire une bonne bière ou un bon verre de vin ce soir ? Demande aux Gnouks : ils ont déjà testé.</p>
     <div class="ctas">
       <a class="btn" href="/telecharger/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg> Télécharger</a>
-      <a class="btn ghost" href="#au-menu">Voir le menu</a>
+      <a class="btn ghost" href="#villes">Les villes</a>
     </div>
   </div>
   <div class="stage">
@@ -206,13 +223,32 @@ footer small{display:block;margin-top:20px;color:#a99f8f}
     <span class="sticker s3"><span class="dot" style="background:var(--green)"></span>Ouvert</span>
   </div>
 </div></section>
-<div class="ticker" aria-hidden="true"><div><span>Bars à bière</span>★<span>Bars à vin</span>★<span>Happy hours</span>★<span>Tournées</span>★<span>Défis de la semaine</span>★<span>Dijon Métropole</span>★<span>Santé !</span>★<span>Bars à bière</span>★<span>Bars à vin</span>★<span>Happy hours</span>★<span>Tournées</span>★<span>Défis de la semaine</span>★<span>Dijon Métropole</span>★<span>Santé !</span>★</div></div>
+<div class="ticker" aria-hidden="true"><div><span>Bars à bière</span>★<span>Bars à vin</span>★<span>Happy hours</span>★<span>Tournées</span>★<span>Défis de la semaine</span>★<span>Dijon</span>★<span>Bordeaux</span>★<span>Lille</span>★<span>Lyon</span>★<span>Marseille</span>★<span>Paris</span>★<span>Strasbourg</span>★<span>Toulouse</span>★<span>Santé !</span>★<span>Bars à bière</span>★<span>Bars à vin</span>★<span>Happy hours</span>★<span>Tournées</span>★<span>Défis de la semaine</span>★<span>Dijon</span>★<span>Bordeaux</span>★<span>Lille</span>★<span>Lyon</span>★<span>Marseille</span>★<span>Paris</span>★<span>Strasbourg</span>★<span>Toulouse</span>★<span>Santé !</span>★</div></div>
 
-<section id="au-menu"><div class="wrap">
+<section id="villes"><div class="wrap">
+  <h2 class="title">Une ville après l’autre.</h2>
+  <p class="sub">Gnouk est né à Dijon. Chaque ville ouvre quand ses bars sont bien recensés : la prochaine, c’est peut-être la tienne.</p>
+  <div class="cities">
+    <div class="city open" style="--c:#A50074"><div class="in"><span class="st">Ouvert</span><h3 style="margin-top:12px">Dijon</h3><p>113 bars à bière et à vin, notés par les Gnouks du coin.</p></div></div>
+    <div class="city soon" style="--c:#0B5872"><div class="band"></div><div class="in"><h3>Bordeaux</h3><span class="st">Bientôt</span></div></div>
+    <div class="city soon" style="--c:#B8151F"><div class="band"></div><div class="in"><h3>Lille</h3><span class="st">Bientôt</span></div></div>
+    <div class="city soon" style="--c:#9C0F35"><div class="band"></div><div class="in"><h3>Lyon</h3><span class="st">Bientôt</span></div></div>
+    <div class="city soon" style="--c:#005F99"><div class="band"></div><div class="in"><h3>Marseille</h3><span class="st">Bientôt</span></div></div>
+    <div class="city soon" style="--c:#1F3A7A"><div class="band"></div><div class="in"><h3>Paris</h3><span class="st">Bientôt</span></div></div>
+    <div class="city soon" style="--c:#7A1C2A"><div class="band"></div><div class="in"><h3>Strasbourg</h3><span class="st">Bientôt</span></div></div>
+    <div class="city soon" style="--c:#A23B22"><div class="band"></div><div class="in"><h3>Toulouse</h3><span class="st">Bientôt</span></div></div>
+  </div>
+  <div class="wish">
+    <a class="btn ghost" href="mailto:contact@gnouk.fr?subject=Gnouk%20dans%20ma%20ville">Je veux Gnouk dans ma ville</a>
+    <span class="sub" style="margin:0">Dis-nous laquelle, on note.</span>
+  </div>
+</div></section>
+
+<section id="au-menu" style="padding-top:8px"><div class="wrap">
   <div class="board">
     <h2>Au menu ce soir</h2>
     <div class="under">Tout est offert par la maison</div>
-    <div class="item"><div class="txt"><b>La carte des bars</b><p>Tous les bars de la métropole, ouverts ou fermés, avec la note et le prix de la pinte.</p></div><span class="lead-dots"></span><span class="price">gratuit</span></div>
+    <div class="item"><div class="txt"><b>La carte des bars</b><p>Tous les bars de ta ville, ouverts ou fermés, avec la note et le prix de la pinte.</p></div><span class="lead-dots"></span><span class="price">gratuit</span></div>
     <div class="item"><div class="txt"><b>Les avis des Gnouks</b><p>Note les bars, les bières et les vins. Lis ce qu’en pensent tes potes.</p></div><span class="lead-dots"></span><span class="price">gratuit</span></div>
     <div class="item"><div class="txt"><b>On trinque ?</b><p>Propose une sortie, fais voter le bar, vois qui est déjà au comptoir ce soir.</p></div><span class="lead-dots"></span><span class="price">gratuit</span></div>
     <div class="item"><div class="txt"><b>Le carnet</b><p>Scanne la bouteille, garde la trace de tout ce que tu as goûté.</p></div><span class="lead-dots"></span><span class="price">gratuit</span></div>
@@ -251,7 +287,7 @@ footer small{display:block;margin-top:20px;color:#a99f8f}
   
 <div class="receipt" role="group" aria-label="Téléchargement">
   <h2>Gnouk</h2>
-  <div class="c">Ticket n° 0.3.5 · Dijon</div>
+  <div class="c">Ticket n° 0.3.5 · Comptoir Gnouk</div>
   <hr>
   <div class="row"><span>1 × Appli Android</span><span>0,00 €</span></div>
   <div class="row"><span>Version</span><span>0.3.5</span></div>
@@ -276,7 +312,7 @@ footer small{display:block;margin-top:20px;color:#a99f8f}
     <a href="/suppression-compte/">Supprimer mon compte</a>
     <a href="mailto:contact@gnouk.fr">contact@gnouk.fr</a>
   </div>
-  <small>Gnouk est réservé aux personnes majeures (18 ans et plus). Si tu as bu, ne prends pas le volant. © 2026 Gnouk · Dijon</small>
+  <small>Gnouk est réservé aux personnes majeures (18 ans et plus). Si tu as bu, ne prends pas le volant. © 2026 Gnouk · fait avec amour à Dijon</small>
 </div></footer>
 </body>
 </html>

@@ -105,6 +105,23 @@ section{padding:64px 0}
 .item p{margin:2px 0 0;color:#cfc8b8;font-size:15px}
 .item .txt{flex:0 1 auto;max-width:70%}
 
+/* Cities */
+.cities{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+@media (min-width:720px){.cities{grid-template-columns:repeat(3,1fr)}}
+.city{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:4px 4px 0 var(--ink)}
+.city .band{height:14px;background:var(--c)}
+.city .in{padding:14px 14px 16px}
+.city h3{font-size:22px;line-height:1.05;margin-bottom:10px}
+.city .st{display:inline-block;font:700 12px Mono,monospace;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:999px;border:2px solid var(--ink)}
+.city.open{grid-column:span 2;background:var(--c);color:#fff}
+.city.open .band{display:none}
+.city.open h3{font-size:30px;color:#fff}
+.city.open .st{background:var(--yellow);color:var(--ink)}
+.city.open p{margin:10px 0 0;font-size:15px;opacity:.95}
+.city.soon .st{background:var(--cream);color:var(--muted);border-style:dashed}
+.city.soon h3{color:var(--muted)}
+.wish{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+
 /* Coasters */
 .coasters{display:grid;gap:26px;grid-template-columns:1fr}
 @media (min-width:720px){.coasters{grid-template-columns:repeat(3,1fr)}}
@@ -212,7 +229,7 @@ footer small{display:block;margin-top:20px;color:#a99f8f}
     
 <div class="receipt" role="group" aria-label="Téléchargement">
   <h2>Gnouk</h2>
-  <div class="c">Ticket n° 0.3.5 · Dijon</div>
+  <div class="c">Ticket n° 0.3.5 · Comptoir Gnouk</div>
   <hr>
   <div class="row"><span>1 × Appli Android</span><span>0,00 €</span></div>
   <div class="row"><span>Version</span><span>0.3.5</span></div>
@@ -237,7 +254,7 @@ footer small{display:block;margin-top:20px;color:#a99f8f}
     <a href="/suppression-compte/">Supprimer mon compte</a>
     <a href="mailto:contact@gnouk.fr">contact@gnouk.fr</a>
   </div>
-  <small>Gnouk est réservé aux personnes majeures (18 ans et plus). Si tu as bu, ne prends pas le volant. © 2026 Gnouk · Dijon</small>
+  <small>Gnouk est réservé aux personnes majeures (18 ans et plus). Si tu as bu, ne prends pas le volant. © 2026 Gnouk · fait avec amour à Dijon</small>
 </div></footer>
 </body>
 </html>
